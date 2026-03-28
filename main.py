@@ -1,10 +1,11 @@
-from typing import TypedDict
+from typing import TypedDict, List
 from langgraph.graph import StateGraph
 
 
 class AgentState(TypedDict):
     name: str
     age: str
+    skills: List[str]
     final: str
 
 
@@ -19,19 +20,28 @@ def second_node(state: AgentState) -> AgentState:
     state["final"] = f"{state["final"]}. Your are {state["age"]} old."
     return state
 
+
+def third_node(state: AgentState) -> AgentState:
+    """This is the second node of our sequence"""
+    state["final"] = f"{state["final"]}. Your have skills: {", ".join(state["skills"])}"
+    return state
+
+
 graph = StateGraph(AgentState)
 graph.add_node("first_node", first_node)
 graph.add_node("second_node", second_node)
+graph.add_node("third_node", third_node)
 graph.set_entry_point("first_node")
 graph.add_edge("first_node", "second_node")
-graph.set_finish_point("second_node")
+graph.add_edge("second_node", "third_node")
+graph.set_finish_point("third_node")
 
 app = graph.compile()
 print(app.get_graph().draw_ascii())
 
 
 def main():
-    results = app.invoke({"name": "Bob", "age": "45"})
+    results = app.invoke({"name": "Bob", "age": "45", "skills": ["Java", "Python", "ReactJS", "Technical Architecture"]})
     print(results["final"])
 
 
