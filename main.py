@@ -1,18 +1,28 @@
 from typing import TypedDict, List
+import math
 from langgraph.graph import StateGraph
+
 
 PROCESSOR_NODE = "processor"
 
 
 class AgentState(TypedDict):
-    values: list[int]
     name: str
+    operation: str
+    values: List[int]
     result: str
 
 
 def processor_node(state: AgentState) -> AgentState:
-    """Processor node that add the sum of the values"""
-    state["result"] = f"Hello {state["name"]}. Your sum is {sum(state["values"])}"
+    """Operation that adds or multiplies given values"""
+
+    if state["operation"].strip() == "*":
+        state["result"] = f"Hi {state["name"]}, your answer is {math.prod(state["values"])}"
+    elif state["operation"].strip() == "+":
+        state["result"] = f"Hi {state["name"]}, your answer is {sum(state["values"])}"
+    else:
+        state["result"] = f"Hi {state["name"]}. You passed in an incorrect operation. Should be either + or *"
+
     return state
 
 
@@ -26,8 +36,8 @@ print(app.get_graph().draw_ascii())
 
 
 def main():
-    results = app.invoke({"values": [1,2,3,4], "name": "Bob"})
-    print(results["result"])
+    answer = app.invoke({"name": "Jack Sparrow", "operation": "*", "values": [1,2,3,4]})
+    print(answer["result"])
 
 
 if __name__ == "__main__":
