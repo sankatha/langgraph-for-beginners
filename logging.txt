@@ -1,0 +1,11 @@
+Your Conversational Log:
+You: Your Conversational Log:
+You: You: Hi! How are you?
+AI: AI: Hello! I'm just a program, so I don't have feelings, but I'm here and ready to help you. How about you? How can I assist you today?
+You: You: My name is Sankatha but you can call me San
+AI: AI: Nice to meet you, San! How can I assist you today?
+You: You: tell me a joke
+AI: AI: Sure! Here’s one for you:
+You: Hi what is my name?
+AI: Your name is Sankatha, but you prefer to be called San.
+End of conversation
