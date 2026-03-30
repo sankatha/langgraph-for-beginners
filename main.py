@@ -2,6 +2,7 @@ from typing import List, TypedDict
 from langgraph.graph import StateGraph, START, END
 import random
 
+
 class AgentState(TypedDict):
     name: str
     number: List[int]
@@ -48,10 +49,13 @@ graph.add_conditional_edges(
 )
 
 app = graph.compile()
-print(app.get_graph().draw_ascii())
+print(app.get_graph().draw_mermaid_png(output_file_path="graph.png"))
+
 
 def main():
-    print("Hello from langgraph-for-beginners!")
+    initial_state = AgentState(name="Bob", counter=-1, number=[])
+    result = app.invoke(initial_state)
+    print(result)
 
 
 if __name__ == "__main__":
